@@ -5,7 +5,7 @@ description: >
   Postman and build an API testing strategy that scales.
 pubDate: 2026-12-16
 author: Max
-draft: true
+draft: false
 hero: /uploads/chatgpt-image-aug-28-2026-02_39_36-pm.png
 tags:
   - API testing
