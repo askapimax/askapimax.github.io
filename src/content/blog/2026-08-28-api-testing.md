@@ -6,7 +6,7 @@ description: >
 pubDate: 2026-12-16
 author: Max
 draft: false
-hero: /uploads/chatgpt-image-aug-28-2026-02_39_36-pm.png
+hero: /images/chatgpt-image-aug-28-2026-02_39_36-pm.png
 tags:
   - API testing
   - test automation
@@ -127,13 +127,13 @@ In the following, I will guide you through the individual testing types and how 
 
 This is where Postman really shines. If you're familiar with Postman, you know that its core DNA is API testing. Postman started out as an API testing Chrome extension and quickly became a platform around APIs. 
 
-![The Scripts tab of a Postman request with the Pre-request and Post-response sections](/uploads/01-postman-request-scripts.png)
+![The Scripts tab of a Postman request with the Pre-request and Post-response sections](/images/01-postman-request-scripts.png)
 
 Once you create a Collection and a request in Postman, two tabs appear in the UI of that request: [Pre-request and Post-response](https://learning.postman.com/docs/tests-and-scripts/write-scripts/intro-to-scripts). They are just what the names imply. Those fields are meant for JavaScript scripts that either run before a request is sent or after a response is received. 
 If you need to handle dynamic request modification, dynamic header changes or test data preparation, all of that would belong in the pre-request script. In this script, you could also call a [dataset](https://learning.postman.com/docs/tests-and-scripts/datasets/overview) to iterate over, which could be either a local CSV file or a remote database (e.g. MySQL, Postgres etc.). 
 Once the request has run, the post-response script is what handles the assertion of your defined test cases. In this section of the UI, you would place your [contract tests](https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-examples) and regression tests (more on them later). These assertions would make sure your response still adheres to what you expect. To facilitate the creation of these test cases, a predefined set of snippets is available, but I would personally use the included [agent mode](https://learning.postman.com/docs/use/agent-mode/overview) to create the required tests for me. 
 
-![The snippets panel next to the Post-response script editor](/uploads/02-postman-test-snippets.png)
+![The snippets panel next to the Post-response script editor](/images/02-postman-test-snippets.png)
 
 ### What a contract test looks like
 
@@ -165,7 +165,7 @@ Next time you run a request, you will see a visual representation of the success
 
 If you rely on a few scripts in many requests, it is recommended to use the included [package manager](https://learning.postman.com/docs/tests-and-scripts/write-scripts/packages/package-library), so you and your colleagues can all reuse your work.
 
-![The Postman package library](/uploads/03-postman-package-library.png)
+![The Postman package library](/images/03-postman-package-library.png)
 
 Now, a single manual run is nice, but how can we automate this further?
 Running functional tests and performance tests (more on them later) can be automated in Postman, depending on your requirements. You can call the execution of a collection with tests included either via the [CLI](https://learning.postman.com/docs/postman-cli/postman-cli-overview), via the API or directly from within your [CI/CD](https://learning.postman.com/docs/tests-and-scripts/run-tests/run-tests-with-ci-cd) as part of your workflow. Postman offers working snippets for all of them. This way, a defect should rarely hit your production system because it is caught right when a developer or an AI commits a new code change. This is also a good way to make sure a breaking change never arrives at your customers' end. 
@@ -216,7 +216,7 @@ After creating your complete smoke test collection, it is recommended to include
 
 First we click on the three little dots next to our smoke test collection.
 
-![The context menu of a collection with the Run option](/uploads/04-collection-context-menu-run.png)
+![The context menu of a collection with the Run option](/images/04-collection-context-menu-run.png)
 
 Here, we choose [*Run*](https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs/configure-collection-run). In this window, we can already run our collection locally to make sure all tests perform as expected when running the complete sequence of requests. 
 
@@ -293,7 +293,7 @@ Once that's identified, we can create a test profile for our performance test. A
 
 If we render this profile as graph, the expected load looks like this:
 
-![Expected virtual-user load over time for the five test phases](/uploads/05-performance-load-profile-graph.png) 
+![Expected virtual-user load over time for the five test phases](/images/05-performance-load-profile-graph.png) 
 
 To create performance tests in Postman, we start by creating a new collection, just as before, with the business flows and API requests we want to test. Next, we again click on the three little dots next to the collection and select "Run". Instead of "Functional", we now select "Performance Test". 
 Postman offers four different [test profiles](https://learning.postman.com/docs/tests-and-scripts/performance-testing/performance-test-configuration) that you can align with your expected load profile:
@@ -363,13 +363,13 @@ Postman has a Wiz integration. The Wiz integration into Postman's [API Catalog](
 
 To access the Wiz integration in Postman, open the API Catalog and select ["Security"](https://learning.postman.com/docs/api-catalog/security). This gives you an additional overview of the security posture of your application.
 
-![The Security view of the API Catalog with Wiz findings](/uploads/06-api-catalog-wiz-security.png)
+![The Security view of the API Catalog with Wiz findings](/images/06-api-catalog-wiz-security.png)
 
 ### Credential detection and securing
 
 Postman offers a cloud [secrets dashboard](https://learning.postman.com/docs/administration/managing-your-team/secret-scanner/secrets-management-dashboard) that shows a list of all secrets your employees handled in a non-compliant way, i.e., putting secrets in plain variables rather than storing them encrypted in a vault. Your company can either bulk-move these credentials into one of the [Postman Vaults](https://learning.postman.com/docs/use/postman-vault/postman-vault-secrets) or set a policy for what happens the next time a credential that should be secured is stored in an insecure location. This way, the developer or AI agent does not even have the choice to override the company policy and still persist unencrypted secrets. As a result, the risk of storing secrets inside a repository is greatly reduced, and the developer does not even have to memorize a single rule.
 
-![The secrets management dashboard](/uploads/07-secrets-management-dashboard.png)
+![The secrets management dashboard](/images/07-secrets-management-dashboard.png)
 
 ### Postman's own certifications
 
@@ -415,7 +415,7 @@ $ CI=true postman application test
 
 Once executed, the results of these tests can be viewed in Postman, with each individual step available to analyze and drill into, to see what succeeded and what failed. This is efficient if you use Postman's [agent mode](https://learning.postman.com/docs/use/agent-mode/overview) or the [MCP server](https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/overview) to create the test files for you. Also, if you include the front-end code in the same repo, the Postman Agent has full access to your HTML files to identify where to click. So a change in the UI does not automatically break your tests. 
 
-![The Application Inventory dashboard showing Playwright test results](/uploads/08-application-inventory-dashboard.png)
+![The Application Inventory dashboard showing Playwright test results](/images/08-application-inventory-dashboard.png)
 
 Another neat feature is that you can capture each individual API request that happens on the website while you perform your simulated clicks. These requests can include calls to the APIs you defined, but also, for example, calls to CDNs. 
 
